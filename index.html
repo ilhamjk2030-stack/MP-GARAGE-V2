@@ -3,160 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MP GARAGE - Official</title>
+<title>MP GARAGE - Discord Style</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;min-height:100vh}
-.header{background:#111;border-bottom:3px solid #e11d2e;padding:15px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0}
-.logo{width:50px;height:50px;background:#e11d2e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
-.header h1{font-size:20px;letter-spacing:1px}
-.header p{font-size:12px;color:#aaa}
-.container{max-width:480px;margin:0 auto;padding:20px}
-.card{background:#1a1a1a;border:1px solid #333;border-radius:15px;padding:20px;margin-bottom:15px}
-.card h2{font-size:18px;margin-bottom:5px}
-.card p{font-size:13px;color:#aaa;margin-bottom:15px}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a0a0a;color:#fff;margin-bottom:10px;outline:none}
-button{width:100%;padding:13px;border:none;border-radius:10px;background:#e11d2e;color:#fff;font-weight:800;cursor:pointer;font-size:15px}
-button:active{transform:scale(.98)}
-.btn2{background:#222;border:1px solid #444}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:15px;text-align:center}
-.stat b{font-size:22px;color:#e11d2e;display:block}
-.stat span{font-size:11px;color:#aaa}
-.menu{display:flex;gap:8px;overflow:auto;margin-bottom:15px;padding-bottom:5px}
-.menu button{width:auto;white-space:nowrap;padding:10px 16px;background:#222;font-size:13px}
-.menu button.active{background:#e11d2e}
-.template{background:#222;border-left:4px solid #e11d2e;padding:12px;border-radius:10px;margin-bottom:10px}
-.template b{font-size:14px}
-.template p{font-size:12px;color:#bbb;white-space:pre-line;margin:8px 0}
-.copy{padding:8px;background:#e11d2e;font-size:12px}
-.hidden{display:none}
-.badge{background:#e11d2e;padding:3px 8px;border-radius:20px;font-size:10px}
-.top{color:#e11d2e;text-align:center;font-size:13px;font-weight:700;margin:15px 0}
+body{background:#1e1f22;color:#dbdee1;display:flex;height:100vh;overflow:hidden}
+.server-bar{width:68px;background:#0f0f0f;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:10px}
+.server-icon{width:48px;height:48px;border-radius:50%;background:#FFD400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+.channel-bar{width:240px;background:#111;display:flex;flex-direction:column}
+.channel-top{padding:16px;border-bottom:1px solid #000}
+.channel-top b{color:#FFD400}
+.channel-list{padding:12px 8px;flex:1;overflow:auto}
+.channel-cat{font-size:10px;color:#949ba4;font-weight:800;padding:10px 8px 4px}
+.channel{padding:8px 10px;border-radius:6px;cursor:pointer;color:#949ba4;font-size:14px}
+.channel.active{background:#1e1f22;color:#FFD400;border-left:3px solid #FFD400}
+.user-box{background:#000;padding:12px;display:flex;gap:10px;align-items:center}
+.avatar{width:38px;height:38px;border-radius:50%;background:#FFD400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.main{flex:1;display:flex;flex-direction:column;background:#1e1f22;min-width:0}
+.main-top{padding:14px 18px;border-bottom:1px solid #000;display:flex;justify-content:space-between}
+.chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.msg{display:flex;gap:12px}
+.msg b{color:#FFD400}
+.msg span{font-size:10px;color:#949ba4}
+.msg-card{background:#111;border:1px solid #333;border-left:4px solid #FFD400;border-radius:8px;padding:12px;margin-top:8px}
+.msg-card p{font-size:12px;color:#aaa;white-space:pre-line}
+.btn{padding:10px 14px;border:none;border-radius:6px;font-weight:800;cursor:pointer}
+.btn-yellow{background:#FFD400;color:#000}
+.btn-green{background:#23a55a;color:#fff}
+.btn-dark{background:#2b2d31;color:#fff}
+.input-area{padding:14px}
+.input-box{background:#383a40;border-radius:10px;padding:12px;display:flex;gap:10px}
+.input-box input{flex:1;background:transparent;border:none;outline:none;color:#fff}
+.login-wrap{position:fixed;inset:0;background:#0a0a0a;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:#111;border-radius:12px;padding:28px;width:100%;max-width:400px;text-align:center}
+.login-card h1{color:#FFD400}
+.login-card input,.login-card select{width:100%;padding:12px;border-radius:8px;background:#1e1f22;color:#fff;border:1px solid #444;margin-bottom:10px}
+.hidden{display:none!important}
+@media(max-width:768px){.channel-bar{display:none}}
 </style>
 </head>
 <body>
-<div class="header">
-<div class="logo">MP</div>
-<div><h1>MP GARAGE</h1><p>Official Management System</p></div>
-</div>
-
-<!-- LOGIN -->
-<div id="loginPage" class="container">
-<div class="top">SELAMAT DATANG DI MP GARAGE</div>
-<div class="card">
-<h2>Login Akun</h2>
-<p>Pilih role untuk masuk ke dashboard</p>
-<select id="role"><option value="Owner">Owner</option><option value="IC / Staff">IC / Staff</option><option value="Member">Member</option></select>
-<input id="nama" placeholder="Nama IC / Username">
-<input id="pass" type="password" placeholder="Password (bebas, contoh: 12345)">
-<button onclick="login()">MASUK KE DASHBOARD</button>
-<p style="text-align:center;margin-top:10px;font-size:11px">Demo: Isi nama apapun, langsung masuk. Tanpa Firebase, tanpa quota.</p>
-</div>
-</div>
-
-<!-- DASHBOARD -->
-<div id="dashPage" class="container hidden">
-<p>Hai, <b id="namaUser">Owner</b> <span class="badge" id="roleUser">OWNER</span></p>
-<div class="grid" style="margin:15px 0">
-<div class="stat"><b>12</b><span>Total Order</span></div>
-<div class="stat"><b>8</b><span>Selesai</span></div>
-<div class="stat"><b>4</b><span>Antrian</span></div>
-<div class="stat"><b>Rp 1,2jt</b><span>Omset Hari Ini</span></div>
-</div>
-
-<div class="menu">
-<button class="active" onclick="showTab('template',this)">Template Bot</button>
-<button onclick="showTab('order',this)">Buat Order</button>
-<button onclick="showTab('list',this)">List Order</button>
-</div>
-
-<!-- TEMPLATE -->
-<div id="tab-template">
-<div class="card"><h2>Template Bot MP GARAGE</h2><p>Pencet Salin, paste ke Discord / WA</p>
-<input id="searchTpl" placeholder="Cari template... misal: welcome, done, antrian" oninput="filterTpl()">
-<div id="tplList"></div>
-</div>
-</div>
-
-<!-- ORDER -->
-<div id="tab-order" class="hidden">
-<div class="card"><h2>Buat Order Baru</h2><p>Isi data customer</p>
-<input id="cust" placeholder="Nama Customer">
-<input id="mobil" placeholder="Mobil / Plat (ex: BMW M4 - B 1234)">
-<select id="layanan"><option>Service Rutin - Rp 250k</option><option>Modifikasi Full - Rp 2jt</option><option>Cat / Repaint - Rp 1,5jt</option><option>Tune Up - Rp 500k</option></select>
-<textarea id="catatan" placeholder="Catatan / Request Customer"></textarea>
-<button onclick="buatOrder()">SIMPAN ORDER</button>
-</div>
-</div>
-
-<!-- LIST -->
-<div id="tab-list" class="hidden">
-<div class="card"><h2>List Order</h2><p>Order terbaru dari staf</p>
-<div id="orderList"></div>
-</div>
-</div>
-
-<button class="btn2" onclick="logout()">Logout</button>
-</div>
-
+<div id="loginPage" class="login-wrap"><div class="login-card"><h1>MP GARAGE</h1><p style="color:#949ba4;margin:8px 0 18px">Discord Style • Hitam Kuning • SAMP</p><select id="role"><option>Owner</option><option>Mekanik</option><option>Magang</option></select><input id="nama" placeholder="Nama IC - Ilham_Jaya"><input type="password" placeholder="Password"><button class="btn btn-yellow" style="width:100%;padding:13px" onclick="login()">MASUK KE SERVER</button></div></div>
+<div class="server-bar"><div class="server-icon">MP</div><div class="server-icon" style="background:#2b2d31;color:#fff">LS</div><div class="server-icon" style="background:#2b2d31;color:#fff">🚗</div></div>
+<div class="channel-bar"><div class="channel-top"><b>MP GARAGE 🟡⚫</b></div><div class="channel-list"><div class="channel-cat">📢 INFORMASI</div><div class="channel" onclick="ganti(this,'pengumuman')">📢 pengumuman</div><div class="channel-cat">🔧 MEKANIK</div><div class="channel active" onclick="ganti(this,'duty-on')">🟢 duty-on</div><div class="channel" onclick="ganti(this,'laporan-mekanik')">🔧 laporan-mekanik</div><div class="channel" onclick="ganti(this,'towing')">🚗 towing-derek</div><div class="channel" onclick="ganti(this,'kas-bengkel')">💰 kas-bengkel</div><div class="channel-cat">🟢 SEDANG DUTY</div><div class="channel">🟢 Ilham_Jaya - Owner</div><div class="channel">🟢 Rizky_M - Mekanik</div></div><div class="user-box"><div class="avatar" id="av">IJ</div><div style="flex:1"><b id="namaUser" style="color:#fff">Ilham_Jaya</b><p style="color:#23a55a;font-size:11px">🟢 Sedang Duty</p></div><button class="btn btn-dark" onclick="location.reload()">🚪</button></div></div>
+<div class="main"><div class="main-top"><b id="judul"># 🟢-duty-on</b><span style="background:#FFD400;color:#000;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900">🟢 DUTY ON</span></div><div class="chat" id="chatBox"><div class="msg"><div class="avatar">IJ</div><div><b>Ilham_Jaya</b> <span>08:00 • OWNER</span><p style="margin-top:4px">Selamat datang di MP GARAGE versi Website! Sekarang laporan duty gak usah di Discord lagi, di sini aja rasanya sama kayak Discord 😎</p></div></div><div class="msg"><div class="avatar" style="background:#23a55a;color:#fff">RM</div><div><b>Rizky_M</b> <span>08:15 • MEKANIK</span><p style="margin-top:4px">[DUTY ON] Rizky_M mulai duty! Siap benerin mobil warga LS 🟡⚫</p></div></div><div class="msg"><div class="avatar" style="background:#5865F2;color:#fff">DP</div><div><b>Dimas_P</b> <span>09:30 • MAGANG</span><p style="margin-top:4px">Laporan perbaikan selesai ✅</p><div class="msg-card"><b style="color:#FFD400">🔧 LAPORAN MEKANIK</b><p>Mekanik: Dimas_P\nCustomer: Andi_Santoso\nMobil: Sultan B 1234 MP\nLayanan: Service Mesin - Rp 150k\nStatus: SELESAI ✅</p></div></div></div></div><div style="display:flex;gap:8px;padding:0 16px"><button class="btn btn-green" onclick="tambah('[DUTY ON] mulai duty!')">🟢 DUTY ON</button><button class="btn btn-yellow" onclick="laporan()">🔧 LAPORAN</button><button class="btn btn-dark" onclick="salin()">📋 SALIN KE DISCORD</button></div><div class="input-area"><div class="input-box"><input id="chatInput" placeholder="Kirim pesan ke #duty-on..."><button class="btn btn-yellow" onclick="kirim()">KIRIM</button></div></div></div>
 <script>
-let templates=[
-{judul:"Welcome Customer",isi:"Halo kak! Selamat datang di MP GARAGE 🔥\nMau service / modif apa hari ini?"},
-{judul:"Order Diterima",isi:"✅ Order kakak sudah kami terima!\nMobil: [MOBIL]\nLayanan: [LAYANAN]\nEstimasi selesai: 2-3 jam. Ditunggu ya kak 🙏"},
-{judul:"Antrian Penuh",isi:"Mohon maaf kak, antrian hari ini lagi penuh 🙏\nBisa booking untuk besok? Kami siapin slot prioritas buat kakak."},
-{judul:"Pekerjaan Selesai",isi:"🎉 Mobil kakak SUDAH SELESAI!\nSilahkan cek & ambil di MP GARAGE. Terima kasih sudah percaya sama kami!"},
-{judul:"Pembayaran",isi:"Total: Rp [TOTAL]\nBisa transfer ke:\nBCA: 123-456-7890 a.n MP GARAGE\nAtau bayar langsung di kasir. Terima kasih!"},
-{judul:"Promo",isi:"🔥 PROMO MP GARAGE!\nService Rutin cuma Rp 250k! Berlaku sampai akhir minggu ini. Gas booking sekarang!"}
-];
-let orders=[
-{nama:"Rizky - BMW M4",layanan:"Modifikasi Full",status:"Dikerjakan"},
-{nama:"Andi - Civic Turbo",layanan:"Service Rutin",status:"Selesai"},
-{nama:"Dimas - Supra MK4",layanan:"Cat / Repaint",status:"Antrian"}
-];
-function login(){
-let n=document.getElementById('nama').value||'Owner';
-let r=document.getElementById('role').value;
-document.getElementById('namaUser').innerText=n;
-document.getElementById('roleUser').innerText=r.toUpperCase();
-document.getElementById('loginPage').classList.add('hidden');
-document.getElementById('dashPage').classList.remove('hidden');
-renderTpl(); renderOrder();
-}
-function logout(){location.reload()}
-function showTab(id,btn){
-['template','order','list'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
-document.getElementById('tab-'+id).classList.remove('hidden');
-document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-}
-function renderTpl(){
-let q=(document.getElementById('searchTpl').value||'').toLowerCase();
-let html='';
-templates.filter(t=>(t.judul+t.isi).toLowerCase().includes(q)).forEach((t,i)=>{
-html+=`<div class="template"><b>${t.judul}</b><p>${t.isi}</p><button class="copy" onclick="salin(${i})">SALIN TEMPLATE</button></div>`;
-});
-document.getElementById('tplList').innerHTML=html||'<p>Tidak ketemu</p>';
-}
-function filterTpl(){renderTpl()}
-function salin(i){
-navigator.clipboard.writeText(templates[i].isi);
-alert('Template berhasil disalin! Tinggal paste ke Discord / WA');
-}
-function renderOrder(){
-let h='';
-orders.forEach(o=>{h+=`<div class="template"><b>${o.nama}</b><p>${o.layanan} - Status: ${o.status}</p></div>`});
-document.getElementById('orderList').innerHTML=h;
-}
-function buatOrder(){
-let c=document.getElementById('cust').value;
-let m=document.getElementById('mobil').value;
-let l=document.getElementById('layanan').value;
-if(!c||!m){alert('Isi nama & mobil dulu!');return}
-orders.unshift({nama:c+' - '+m,layanan:l,status:'Antrian'});
-alert('Order berhasil dibuat!');
-renderOrder(); showTab('list',document.querySelectorAll('.menu button')[2]);
-}
-</script>
-</body>
-</html>
+function
