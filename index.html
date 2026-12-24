@@ -3,48 +3,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MP GARAGE - Discord Style</title>
+<title>MP GARAGE - Discord</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#1e1f22;color:#dbdee1;display:flex;height:100vh;overflow:hidden}
-.server-bar{width:68px;background:#0f0f0f;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:10px}
-.server-icon{width:48px;height:48px;border-radius:50%;background:#FFD400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
-.channel-bar{width:240px;background:#111;display:flex;flex-direction:column}
+.server-bar{width:68px;background:#0a0a0a;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:10px;flex-shrink:0}
+.server-icon{width:48px;height:48px;border-radius:50%;background:#FFD400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer}
+.server-icon.off{background:#2b2d31;color:#fff}
+.channel-bar{width:260px;background:#111;display:flex;flex-direction:column;flex-shrink:0}
 .channel-top{padding:16px;border-bottom:1px solid #000}
-.channel-top b{color:#FFD400}
-.channel-list{padding:12px 8px;flex:1;overflow:auto}
-.channel-cat{font-size:10px;color:#949ba4;font-weight:800;padding:10px 8px 4px}
-.channel{padding:8px 10px;border-radius:6px;cursor:pointer;color:#949ba4;font-size:14px}
-.channel.active{background:#1e1f22;color:#FFD400;border-left:3px solid #FFD400}
+.channel-top b{color:#FFD400;font-size:17px}
+.channel-top p{font-size:11px;color:#949ba4}
+.channel-list{padding:10px 8px;flex:1;overflow:auto}
+.channel-cat{font-size:10px;color:#FFD400;font-weight:900;padding:14px 8px 4px;letter-spacing:1px}
+.channel{padding:9px 10px;border-radius:8px;cursor:pointer;color:#949ba4;font-size:13px}
+.channel:hover{background:#1e1f22;color:#fff}
+.channel.active{background:#FFD400;color:#000;font-weight:900}
 .user-box{background:#000;padding:12px;display:flex;gap:10px;align-items:center}
 .avatar{width:38px;height:38px;border-radius:50%;background:#FFD400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
-.main{flex:1;display:flex;flex-direction:column;background:#1e1f22;min-width:0}
-.main-top{padding:14px 18px;border-bottom:1px solid #000;display:flex;justify-content:space-between}
-.chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
-.msg{display:flex;gap:12px}
-.msg b{color:#FFD400}
-.msg span{font-size:10px;color:#949ba4}
-.msg-card{background:#111;border:1px solid #333;border-left:4px solid #FFD400;border-radius:8px;padding:12px;margin-top:8px}
-.msg-card p{font-size:12px;color:#aaa;white-space:pre-line}
-.btn{padding:10px 14px;border:none;border-radius:6px;font-weight:800;cursor:pointer}
+.main{flex:1;display:flex;flex-direction:column;background:#1e1f22;min-width:0;overflow:hidden}
+.main-top{padding:14px 18px;border-bottom:1px solid #000;display:flex;justify-content:space-between;align-items:center}
+.content{flex:1;overflow:auto;padding:18px}
+.chat-msg{display:flex;gap:12px;margin-bottom:16px}
+.chat-msg b{color:#FFD400}
+.chat-msg span{font-size:10px;color:#949ba4}
+.chat-msg p{font-size:13px;margin-top:3px;line-height:1.5}
+.card{background:#111;border:1px solid #333;border-left:4px solid #FFD400;border-radius:10px;padding:14px;margin-top:8px}
+.card b{color:#FFD400;font-size:13px}
+.card p{font-size:12px;color:#aaa;white-space:pre-line;margin-top:4px}
+.card input,.card select,.card textarea{width:100%;padding:11px;border-radius:8px;background:#0e0f11;color:#fff;border:1px solid #444;margin-bottom:8px;outline:none}
+.card label{font-size:11px;color:#FFD400;font-weight:800;display:block;margin:8px 0 4px}
+.btn{padding:11px 14px;border:none;border-radius:8px;font-weight:900;cursor:pointer;font-size:13px}
 .btn-yellow{background:#FFD400;color:#000}
 .btn-green{background:#23a55a;color:#fff}
 .btn-dark{background:#2b2d31;color:#fff}
+.btn-red{background:#da373c;color:#fff}
 .input-area{padding:14px}
 .input-box{background:#383a40;border-radius:10px;padding:12px;display:flex;gap:10px}
 .input-box input{flex:1;background:transparent;border:none;outline:none;color:#fff}
-.login-wrap{position:fixed;inset:0;background:#0a0a0a;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-card{background:#111;border-radius:12px;padding:28px;width:100%;max-width:400px;text-align:center}
+.member-bar{width:200px;background:#111;display:flex;flex-direction:column;flex-shrink:0;border-left:1px solid #000}
+.member-bar h3{font-size:11px;color:#949ba4;padding:16px 12px 8px}
+.member{display:flex;gap:10px;align-items:center;padding:8px 12px}
+.member b{font-size:13px;color:#fff}
+.member p{font-size:11px;color:#949ba4}
+.hidden{display:none!important}
+.login-wrap{position:fixed;inset:0;background:#0a0a0a;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:#111;border-radius:12px;padding:26px;width:100%;max-width:380px;text-align:center}
 .login-card h1{color:#FFD400}
 .login-card input,.login-card select{width:100%;padding:12px;border-radius:8px;background:#1e1f22;color:#fff;border:1px solid #444;margin-bottom:10px}
-.hidden{display:none!important}
-@media(max-width:768px){.channel-bar{display:none}}
+@media(max-width:900px){.member-bar,.channel-bar{display:none}}
 </style>
 </head>
 <body>
-<div id="loginPage" class="login-wrap"><div class="login-card"><h1>MP GARAGE</h1><p style="color:#949ba4;margin:8px 0 18px">Discord Style • Hitam Kuning • SAMP</p><select id="role"><option>Owner</option><option>Mekanik</option><option>Magang</option></select><input id="nama" placeholder="Nama IC - Ilham_Jaya"><input type="password" placeholder="Password"><button class="btn btn-yellow" style="width:100%;padding:13px" onclick="login()">MASUK KE SERVER</button></div></div>
-<div class="server-bar"><div class="server-icon">MP</div><div class="server-icon" style="background:#2b2d31;color:#fff">LS</div><div class="server-icon" style="background:#2b2d31;color:#fff">🚗</div></div>
-<div class="channel-bar"><div class="channel-top"><b>MP GARAGE 🟡⚫</b></div><div class="channel-list"><div class="channel-cat">📢 INFORMASI</div><div class="channel" onclick="ganti(this,'pengumuman')">📢 pengumuman</div><div class="channel-cat">🔧 MEKANIK</div><div class="channel active" onclick="ganti(this,'duty-on')">🟢 duty-on</div><div class="channel" onclick="ganti(this,'laporan-mekanik')">🔧 laporan-mekanik</div><div class="channel" onclick="ganti(this,'towing')">🚗 towing-derek</div><div class="channel" onclick="ganti(this,'kas-bengkel')">💰 kas-bengkel</div><div class="channel-cat">🟢 SEDANG DUTY</div><div class="channel">🟢 Ilham_Jaya - Owner</div><div class="channel">🟢 Rizky_M - Mekanik</div></div><div class="user-box"><div class="avatar" id="av">IJ</div><div style="flex:1"><b id="namaUser" style="color:#fff">Ilham_Jaya</b><p style="color:#23a55a;font-size:11px">🟢 Sedang Duty</p></div><button class="btn btn-dark" onclick="location.reload()">🚪</button></div></div>
-<div class="main"><div class="main-top"><b id="judul"># 🟢-duty-on</b><span style="background:#FFD400;color:#000;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900">🟢 DUTY ON</span></div><div class="chat" id="chatBox"><div class="msg"><div class="avatar">IJ</div><div><b>Ilham_Jaya</b> <span>08:00 • OWNER</span><p style="margin-top:4px">Selamat datang di MP GARAGE versi Website! Sekarang laporan duty gak usah di Discord lagi, di sini aja rasanya sama kayak Discord 😎</p></div></div><div class="msg"><div class="avatar" style="background:#23a55a;color:#fff">RM</div><div><b>Rizky_M</b> <span>08:15 • MEKANIK</span><p style="margin-top:4px">[DUTY ON] Rizky_M mulai duty! Siap benerin mobil warga LS 🟡⚫</p></div></div><div class="msg"><div class="avatar" style="background:#5865F2;color:#fff">DP</div><div><b>Dimas_P</b> <span>09:30 • MAGANG</span><p style="margin-top:4px">Laporan perbaikan selesai ✅</p><div class="msg-card"><b style="color:#FFD400">🔧 LAPORAN MEKANIK</b><p>Mekanik: Dimas_P\nCustomer: Andi_Santoso\nMobil: Sultan B 1234 MP\nLayanan: Service Mesin - Rp 150k\nStatus: SELESAI ✅</p></div></div></div></div><div style="display:flex;gap:8px;padding:0 16px"><button class="btn btn-green" onclick="tambah('[DUTY ON] mulai duty!')">🟢 DUTY ON</button><button class="btn btn-yellow" onclick="laporan()">🔧 LAPORAN</button><button class="btn btn-dark" onclick="salin()">📋 SALIN KE DISCORD</button></div><div class="input-area"><div class="input-box"><input id="chatInput" placeholder="Kirim pesan ke #duty-on..."><button class="btn btn-yellow" onclick="kirim()">KIRIM</button></div></div></div>
-<script>
-function
+<div id="loginPage" class="login-wrap"><div class="login-card"><h1>MP GARAGE</h1><p style="color:#949ba4;font-size:12px;margin:8px 0 16px">🟡⚫ Discord Version • SAMP</p><input id="namaLogin" placeholder="Nama IC - Ucung_Ganteng"><select id="roleLogin"><option>Owner</option><option>Mekanik</option><option>Magang</option></select><button class="btn btn-yellow" style="width:100%;padding:13px" onclick="login()">MASUK KE SERVER</button></div></div>
+
+<div class="server-bar"><div class="server-icon">MP</div><div class="server-icon off">LS</div><div class="server-icon off">🚗</div></div>
+
+<div class="channel-bar">
+<div class="channel-top"><b>MP GARAGE 🟡⚫</b><p>Server Mekanik SAMP</p></div>
+<div class="channel-list">
+<div class="channel-cat">👑 RUANG OWNER</div>
+<div class="channel" data-page="petinggi" onclick="showPage('petinggi',this)">👑 ruang-owner</div>
+<div class="channel-cat">🏠 DASHBOARD</div>
+<div class="channel active" data-page="dashboard" onclick="showPage('dashboard',this)">🏠 dashboard</div>
+<div class="channel-cat">👥 STRUKTUR</div>
+<div class="channel" data-page="struktur" onclick="showPage('struktur',this)">👥 struktur-staf</div>
+<div class="channel-cat">💰 REKAPAN GAJI</div>
+<div class="channel" data-page="gaji" onclick="showPage('gaji',this)">💰 salary-gaji</div>
+<div class="channel-cat">📋 REKAPAN LAPORAN</div>
+<div class="channel" data-page="rekap" onclick="showPage('rekap',this)">📋 rekap-laporan</div>
+<div class="channel-cat">📦 STOCK BAHAN</div>
+<div class="channel" data-page="stock" onclick="showPage('stock',this)">📦 stock-bahan</div>
+<div class="channel-cat">💸 LOG KEUANGAN</div>
+<div class="channel" data-page="kas" onclick="showPage('kas',this)">💸 kas-keluar-masuk</div>
+<div class="channel-cat">🧮 HITUNGAN JASA</div>
+<div class="channel" data-page="jasa" onclick="showPage('jasa',this)">🧮 hitungan-jasa-mekanik</div>
+<div class="channel-cat">👥 ADMINISTRASI STAF</div>
+<div class="channel" data-page="gantinama" onclick="showPage('gantinama',this)">✏️ ganti-nama-ic</div>
+<div class="channel" data-page="rekening" onclick="showPage('rekening',this)">🏦 data-rekening</div>
+<div class="channel" data-page="cuti" onclick="showPage('cuti',this)">🏖️ izin-cuti</div>
+<div class="channel" data-page="resign" onclick="showPage('resign',this)">🚪 surat-resign</div>
+<div class="channel-cat">🛠️ LAPORAN OPERASIONAL</div>
+<div class="channel" data-page="petinggi2" onclick="showPage('petinggi',this)">👑 laporan-petinggi</div>
+<div class="channel" data-page="stockkeeper" onclick="showPage('stockkeeper',this)">📦 laporan-stockkeeper</div>
+<div class="channel" data-page="modif" onclick="showPage('modif',this)">🎨 laporan-modifikasi</div>
+<div class="channel" data-page="mekanik" onclick="showPage('mekanik',this)">🔧 laporan-mekanik</div>
+</div>
+<div class="user-box"><div class="avatar" id="av">UG</div><div style="flex:1"><b id="namaUser" style="color:#fff;font-size:13px">Ucung_Ganteng</b><p style="color:#23a55a;font-size:11px">🟢 Owner • Duty</p></div><button class="btn btn-dark" style="padding:8px" onclick="location.reload()">🚪</button></div>
+</div>
+
+<div class="main">
+<div class="main-top"><b id="judul"># 🏠-dashboard</b><span style="background:#FFD400;color:#000;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900">🟢 DUTY ON</span></div>
+<div class="content" id="contentArea">
+
+<!-- DASHBOARD = CHAT DISCORD -->
+<div id="page-dashboard" class="page">
+<div class="chat-msg"><div class="avatar">MP</div><div><b>MP GARAGE BOT</b> <span>BOT • Hari ini 08:00</span><p>Selamat datang di <b>#dashboard</b>! Ini ringkasan bengkel hari ini 👇</p><div class="card"><b>📊 DASHBOARD HARI INI</b><p>Sisa Bahan:
+Tembaga: -8.632 ❌ | Besi: -14.400 ❌
+Material: -11.080 ❌ | Plastik: -3.520 ❌
+Sisa Barang: Mesin 1.110 | Body 370 | Toolkit 1.480
+Saldo Awal: $10.639.369 | Gaji: $10.639.369</p></div></div></div>
+<div class="chat-msg"><div class="avatar" style="background:#23a55a;color:#fff">RM</div><div><b>Rizky_M</b> <span>MEKANIK • 08:15</span><p>[DUTY ON] Rizky_M mulai duty! Siap benerin mobil warga LS 🟡⚫</p></div></div>
+<div class="chat-msg"><div class="avatar" style="background:#5865F2;color:#fff">DP</div><div><b>Dimas_P</b> <span>MAGANG • 09:30</span><p>Laporan perbaikan selesai ✅</p><div class="card"><b>🔧 LAPORAN MEKANIK</b><p>Mekanik: Dimas_P
+Customer: Andi_Santoso
+Mobil: Sultan B 1234 MP
+Layanan: Service Mesin - Rp 150k
+Status: SELESAI ✅</p></div></div></div>
+</div>
+
+<!-- PETINGGI -->
+<div id="page-petinggi" class="page hidden">
+<div class="chat-msg"><div class="avatar">UG</div><div><b>Ucung_Ganteng</b> <span>OWNER • 08:00</span><p>Channel khusus petinggi. Kirim bukti aktifitas lu di sini 👇</p><div class="card"><b>👑 LAPORAN PETINGGI - RUANG OWNER</b><p>Isi form di bawah, nanti kekirim kayak chat Discord.</p><label>Nama IC</label><input placeholder="Nama IC Petinggi"><label>Tanggal</label><input type="date"><label>Bukti Aktifitas 1 - Link Drive</label><input placeholder="Link Drive"><label>Bukti Aktifitas 2</label><input placeholder="Link Drive"><label>Bukti Aktifitas 3</label><input placeholder="Link Drive"><button class="btn btn-yellow" style="width:100%;margin-top:10px" onclick="kirimChat('Laporan Petinggi terkirim! ✅')">KIRIM KE #ruang-owner</button></div></div></div>
+</div>
+
+<!-- STRUKTUR -->
+<div id="page-struktur" class="page hidden">
+<div class="chat-msg"><div class="avatar">MP</div><div><b>MP GARAGE BOT</b> <span>BOT</span><p>Struktur Staf MP GARAGE 👇</p><div class="card"><b>👥 STRUKTUR STAF</b><p>👑 BOS - Ilham_Jaya
+MANAGER ($700k) - Rizky_M
+W MANAGER ($680k) - 1 Orang
+SECRETARY ($650k) - 1 Orang
+SUPERVISOR ($620k) - 1 Orang
+STOCK KEEPER ($600k) - 2 Orang
+SENIOR STAF ($550k) - 3 Orang
+JUNIOR STAF ($500k) - 3 Orang
+AMATIR ($450k) - 2 Orang
+PKL ($400k) - 2 Orang</p></div></div></div>
+</div>
+
+<!-- GAJI -->
+<div id="page-gaji" class="page hidden">
+<div class="chat-msg"><div class="avatar">MP</div><div><b>MP GARAGE BOT</b> <span>BOT</span><p>Rekapan Gaji minggu ini 👇</p><div class="card"><b>💰 SALARY - SLIP GAJI</b><p>Ilham_Jaya (BOS) - Duty 20 - Total $1.200.000
+Rizky_M (MANAGER) - Duty 18 - Total $980.000
+Dimas_P (SENIOR) - Duty 15 - Total $750.000
+Potongan / Sanksi: SP1, SP2 kalo ada
+Uang Makan + Keaktifan + Jasa Repair + Jasa Modif udah termasuk</p></div></div></div>
+</div>
+
+<!-- REKAP -->
+<div id="page-rekap" class="page hidden">
+<div class="chat-msg"><div class="avatar">MP</div><div><b>MP GARAGE BOT</b> <span>BOT</span><p>Rekap Laporan Mingguan 👇</p><div class="card"><b>📋 REKAP LAPORAN</b><p>Sabtu - 8 Hadir - Vault + Craft ✅
+Minggu - 7 Hadir - Vault + Craft ✅
+Senin - 9 Hadir - Vault + Craft ✅</p></div></div></div>
+</div>
+
+<!-- STOCK -->
+<div id="page-stock" class="page hidden">
+<div class="chat-msg"><div class="avatar">MP</div><div><b>MP GARAGE BOT</b> <span>BOT</span><p>Stock Bahan lagi kritis! 😱</p><div class="card"><b>📦 STOCK BAHAN</b><p>Tembaga: -8.632 | Butuh 10.632
+Besi: -14.400 | Butuh 16.400
+Material: -11.080 | Butuh 13.080
+Plastik: -3.520 | Butuh 5.520
+Total Restock: $22.032.000
+Stockkeeper: 4 Hari</p></div></div></div>
+</div>
+
+<!-- KAS -->
+<div id="page-kas" class="page hidden">
+<div class="chat-msg"><div class="avatar">MP</div><div><b>MP GARAGE BOT</b> <span>BOT</span><p>Log Keuangan Keluar / Masuk 👇</p><div class="card"><b>💸 KAS BENGKEL</b><p>Masuk Hari Ini: +$2.500.000
+Keluar Hari Ini: -$1.200.000
+Saldo: $1.300.000</p><label>Jenis</label><select><option>MASUK</option><option>KELUAR</option></select><label>Jumlah ($)</label><input placeholder="500000"><label>Keterangan</label><input placeholder="Gaji / Beli Tembaga"><button class="btn btn-yellow" style="width:100%;margin-top:8px" onclick="kirimChat('Log Keuangan tersimpan! ✅')">SIMPAN LOG</button></div></div></div>
+</div>
+
+<!-- JASA -->
+<div id="page-jasa" class="page hidden">
+<div class="chat-msg"><div class="avatar">MP</div><div><b>MP GARAGE BOT</b> <span>BOT</span><p>Hitungan Jasa Mekanik 👇</p><div class="card"><b>🧮 HITUNGAN JASA</b><p>Service Mesin: Rp 150k | Repair Body: Rp 200k
+Ganti Warna: Rp 350k | Towing: Rp 100k | Full: Rp 500k</p><label>Layanan</label><select id="jasaLayanan" onchange="hitungJasa()"><option value="150000">Service Mesin - Rp 150k</option><option value="200000">Repair Body - Rp 200k</option><option value="350000">Ganti Warna - Rp 350k</option><option value="100000">Towing - Rp 100k</option></select><label>Jumlah Mobil</label><input id="jasaQty" type="number" value="1" oninput="hitungJasa()"><p style="color:#FFD400;font-weight:900;font-size:16px" id="jasaTotal">Total: Rp 150.000</p></div></div></div>
+</div>
+
+<!-- ADMIN -->
+<div id="page-gantinama" class="page hidden"><div class="chat-msg"><div class="avatar">UG</div><div><b>Ucung_Ganteng</b> <span>OWNER</span><p>Pengajuan Ganti Nama IC 👇</p><div class="card"><b>✏️ GANTI NAMA IC</b><label>Nama IC Lama</label><input placeholder="Rizky_Lama"><label>Nama IC Baru</label><input placeholder="Rizky_Baru"><label>Alasan</label><textarea placeholder="Alasan..."></textarea><button class="btn btn-yellow" style="width:100%" onclick="kirimChat('Pengajuan Ganti Nama terkirim! ✅')">AJUKAN</button></div></div></div></div>
+<div id="page-rekening" class="page hidden"><div class="chat-msg"><div class="avatar">UG</div><div><b>Ucung_Ganteng</b> <span>OWNER</span><p>Input Nomor Rekening buat Gaji 👇</p><div class="card"><b>🏦 DATA REKENING</b><label>Nama IC</label><input placeholder="Nama IC"><label>Nomor Rekening / No HP</label><input placeholder="B
